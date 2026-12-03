@@ -929,6 +929,28 @@
         }
       }
     },
+    "%@ is set up beside the current WineCX; Steam's default compatibility tool is unchanged." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ è stato configurato accanto alla versione corrente di WineCX. Lo strumento di compatibilità predefinito di Steam non è cambiato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ настроен вместе с текущей версией WineCX. Инструмент совместимости Steam по умолчанию не изменился."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 已与当前的 WineCX 并行安装。Steam 的默认兼容性工具保持不变。"
+          }
+        }
+      }
+    },
     "%@ is set up in Steam. Repair Steam to remove it." : {
       "localizations" : {
         "it" : {
@@ -1057,6 +1079,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ 重新签名后缺少 dyld 授权项。"
+          }
+        }
+      }
+    },
+    "%@ was uninstalled. Its prefix still uses %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ è stato disinstallato. Il suo prefisso occupa ancora %2$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ удалена. Её префикс всё ещё занимает %2$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ 已卸载，但它的前缀仍占用 %2$@。"
           }
         }
       }
@@ -2390,6 +2434,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "添加到"
+          }
+        }
+      }
+    },
+    "Added. It's used once the WineCX Engine is set up." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiunto. Verrà usato quando il motore WineCX sarà configurato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлен. Будет использоваться после настройки движка WineCX."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加。设置好 WineCX 引擎后就会使用它。"
           }
         }
       }
@@ -9049,6 +9115,28 @@
         }
       }
     },
+    "Game Porting Toolkit added. It's used once the WineCX Engine is set up." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Porting Toolkit aggiunto. Verrà usato quando il motore WineCX sarà configurato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Porting Toolkit добавлен. Он будет использоваться после настройки движка WineCX."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已添加 Game Porting Toolkit。设置好 WineCX 引擎后就会使用它。"
+          }
+        }
+      }
+    },
     "Game Porting Toolkit by Apple" : {
       "localizations" : {
         "it" : {
@@ -10575,6 +10663,28 @@
         }
       }
     },
+    "It couldn't be linked into the installed WineCX Engine." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile collegarlo al WineCX Engine installato."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось подключить его к установленному WineCX Engine."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法将其链接到已安装的 WineCX Engine。"
+          }
+        }
+      }
+    },
     "It installs when you quit Bridgeplay, or you can restart now." : {
       "localizations" : {
         "it" : {
@@ -10661,6 +10771,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "进程退出后输出通道仍未关闭，因此未能捕获输出。"
+          }
+        }
+      }
+    },
+    "Keep" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留"
           }
         }
       }
@@ -11307,6 +11439,28 @@
         }
       }
     },
+    "Look for the Game Porting Toolkit" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca il Game Porting Toolkit"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Найти Game Porting Toolkit"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "查找 Game Porting Toolkit"
+          }
+        }
+      }
+    },
     "Look for the Game Porting Toolkit again." : {
       "localizations" : {
         "it" : {
@@ -11905,6 +12059,28 @@
         }
       }
     },
+    "Move these prefixes to the Trash?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spostare questi prefissi nel Cestino?"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить эти префиксы в Корзину?"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将这些前缀移到废纸篓？"
+          }
+        }
+      }
+    },
     "Move to Trash" : {
       "localizations" : {
         "it" : {
@@ -11945,6 +12121,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "移到废纸篓。"
+          }
+        }
+      }
+    },
+    "Move to Trash…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sposta nel Cestino…"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переместить в Корзину…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "移到废纸篓…"
           }
         }
       }
@@ -14069,6 +14267,28 @@
         }
       }
     },
+    "Pick %@ per game in Steam (Properties, Compatibility) after restarting Steam." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo aver riavviato Steam, seleziona %@ per ciascun gioco in Proprietà > Compatibilità."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перезапустите Steam и выберите %@ для нужной игры в разделе «Свойства → Совместимость»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重启 Steam 后，在游戏的「属性 → 兼容性」中选择 %@。"
+          }
+        }
+      }
+    },
     "Play" : {
       "localizations" : {
         "it" : {
@@ -14363,6 +14583,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "游戏容器"
+          }
+        }
+      }
+    },
+    "Prefixes of uninstalled games still use %@: %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I prefissi dei giochi disinstallati occupano ancora %1$@: %2$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Префиксы удалённых игр всё ещё занимают %1$@: %2$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已卸载游戏的前缀仍占用 %1$@：%2$@。"
           }
         }
       }
@@ -17126,6 +17368,28 @@
         }
       }
     },
+    "Saves a game keeps in its prefix go with it. You can put them back from the Trash until you empty it." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I salvataggi che un gioco tiene nel suo prefisso vanno con esso. Puoi ripristinarli dal Cestino finché non lo svuoti."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранения, которые игра хранит в своём префиксе, уйдут вместе с ним. Их можно вернуть из Корзины, пока она не очищена."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "游戏存放在前缀中的存档会一并移走。在清倒废纸篓之前，你可以把它们放回原处。"
+          }
+        }
+      }
+    },
     "Saves and %lld backups go too." : {
       "localizations" : {
         "it" : {
@@ -19603,6 +19867,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Steam 中已安装的动态库与当前账户的版本记录不一致。请使用上次执行安装的 Bridgeplay 应用完成或修复安装。"
+          }
+        }
+      }
+    },
+    "Steam's library list couldn't be read, so nothing was moved." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non è stato possibile leggere l'elenco delle librerie di Steam, quindi non è stato spostato nulla."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось прочитать список библиотек Steam, поэтому ничего не перемещено."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无法读取 Steam 的库列表，因此没有移动任何内容。"
           }
         }
       }
@@ -22223,6 +22509,28 @@
         }
       }
     },
+    "Uninstalled games" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giochi disinstallati"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалённые игры"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已卸载的游戏"
+          }
+        }
+      }
+    },
     "Unknown" : {
       "localizations" : {
         "it" : {
@@ -22241,6 +22549,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "未知"
+          }
+        }
+      }
+    },
+    "Unknown WineCX build. Known builds: %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Build di WineCX sconosciuta. Build disponibili: %@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Неизвестная сборка WineCX. Доступные сборки: %@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "未知的 WineCX 构建版本。可用版本：%@。"
           }
         }
       }

@@ -46,7 +46,7 @@ is rejected, and the rejection logged, when:
 | --- | --- | --- |
 | `BACKEND` | `dxmt`, `dxvk`, `wined3d`, `d3dmetal` | Graphics backend, see below |
 | `ROSETTA_ADVERTISE_AVX` | `0`, `1` | `1` makes Rosetta report AVX/AVX2 to the game (needed by AVX-only titles) |
-| `ARGS` | space-separated arguments of `A-Za-z0-9_+./:=,-` | Added to the game's command line after the launch options' own arguments. Ignored for installers and other helpers |
+| `ARGS` | space-separated arguments of `A-Za-z0-9_+./:=,@-` | Added to the game's command line after the launch options' own arguments. Ignored for installers and other helpers. `@DISPLAY_WIDTH@` and `@DISPLAY_HEIGHT@` become the main display's size (the one with the menu bar, where Wine opens a full-screen game) at launch: in points, or in pixels with `RETINA=1`, the sizes Wine gives as the desktop. A game started at the desktop size makes Wine switch no display mode, which some screens show as black (`gamefixes/24810.conf`). If the size can't be read, an `ARGS` that holds either placeholder is dropped and the run log says so; one without them is passed on as it is |
 | `EXE` | a path inside the game folder ending in `.exe`, `/` between folders; `0` | Starts that exe instead of the one Steam starts, for a publisher launcher that fails under Wine. See [Skipping a launcher](#skipping-a-launcher). `0` turns off an `EXE` from an earlier file |
 | `EXE_FROM` | a file name ending in `.exe` | `EXE` applies only when Steam starts an exe of this name (any case), so the game's other launch options are left alone |
 | `DLLOVERRIDES` | Wine syntax, e.g. `dinput8=n,b;xinput1_3=n` | Added to `WINEDLLOVERRIDES` after the backend's entries and before the launch options' |
@@ -71,6 +71,7 @@ is rejected, and the rejection logged, when:
 | `MOD_LOADERS` | `0`, `1` | Same as `BRIDGEPLAY_MOD_LOADERS` in the launch options (the conf key has no `BRIDGEPLAY_` spelling). `0` turns off [mod loader detection](#mod-loaders) for the game. On when unset |
 | `STEAMDECK` | `0`, `1` | Exported as `SteamDeck` (mixed case, which a conf key can't spell). Mortal Kombat 1 reads controllers only with `1` (`gamefixes/1971870.conf`) |
 | `ROCKSTAR_SHIM` | `0`, `1` | `1` stages `rockstar-shim/`'s `version.dll` next to `SocialClubHelper.exe` (`C:\Program Files\Rockstar Games\Social Club`) and in the game folder (next to GTA5.exe) at the game launch, and adds `version=n,b`. It makes the Rockstar Games Launcher's CEF windows draw on winemac and, on `dxvk`, gives GTA5.exe DXVK's dxgi instead of D3DMetal's (`NOTPROTON_ROCKSTAR_DXGI`) and stages that dxgi as `dxgi.dll` in `Gameface/Binaries/Win64` with `dxgi=n,b` (SanAndreas.exe imports it statically). A `version.dll` or `dxgi.dll` already where one is staged is moved to `<name>.bridgeplay-orig` first; a `version.dll` in `Gameface/Binaries/Win64` (a mod loader) is never staged over and keeps loading. Without the key, or on an engine without the shim, staged copies are removed and that file is put back, except in a game folder another launch (another macOS user's too) is still using. WineCX 11.17 only; `gamefixes/271590.conf` (GTA V Legacy) and `gamefixes/1547000.conf` (GTA San Andreas DE) set it. Details in `rockstar-shim/README.md` |
+| `INT2E_SHIM` | `0`, `1` | Also `BRIDGEPLAY_INT2E_SHIM=1` in launch options. `1` stages `int2e-shim/`'s `version.dll` into `$WINEPREFIX/drive_c/windows/system32/version.dll` and adds `version=n,b` on game launch, forwarding VMProtect / direct `int 0x2e` (`cd 2e`) syscalls to Wine's `__wine_syscall_dispatcher` (`[0x7ffe1000]`). Staging requires a restorable stock `version.dll` in the selected engine. Leaves custom user `version.dll` untouched and restores Wine's stock `version.dll` when off (or if `ROCKSTAR_SHIM=1` skips it); if stock `version.dll` is missing from the engine or cannot be restored, the staged copy is kept in `system32` and logged. WineCX 11.17 only; `gamefixes/4252340.conf` (Car Parking Multiplayer 2) sets it alongside `BACKEND=dxmt`. Details in `int2e-shim/README.md` |
 | `ANTICHEAT` | `eac`, `battleye`, `ricochet`, `vanguard`, `ace`, `xigncode3`, `nprotect`, `javelin`, `denuvo`, `other` | Only for a game a maintainer tried and found its anti-cheat stops on macOS. Before the game starts, Bridgeplay asks Don't Launch, Launch Anyway or Other Ways to Play (which opens bridgeplay.dev's anti-cheat guide), as it does when it finds a kernel anti-cheat driver in the game folder. The game's Bridgeplay panel in Steam and its library page say the same. Not exported to the game |
 | `DXMT_*`, `DXVK_*`, `MVK_*`, `VKD3D_*`, `D3DM_*`, `STAGING_*` | any | Exported as is |
 | `MTL_HUD_ENABLED`, `WINEDEBUG`, `WINE_LARGE_ADDRESS_AWARE`, `WINE_CPU_TOPOLOGY` | any | Exported as is |
@@ -115,6 +116,53 @@ On the game launch only (not installers or other helpers), the run script:
 The run log (`bridgeplay-run.log`) says `=== launcher skipped: starting <EXE> instead of
 <launcher> ===`, or `=== launcher kept: ... ===` with the anti-cheat or DRM it found, and a
 `gamefix:` line for every other case. Nothing in Steam's Bridgeplay tab shows `EXE`.
+
+## Seed files
+
+A few games break on their first start: they write settings that override the fixes above
+before the player can change anything. Command & Conquer 3: Kane's Wrath ignores `-xres` and
+`-yres` until its profile exists, and switches the display to 800x600, which an ultrawide shows
+black. For those, `gamefixes/<appid>.seed` (installed beside the confs in
+`gamefixes-default/`) holds files the run script puts in the prefix before the game starts.
+Only Bridgeplay's shipped seeds are read; there is no user seed.
+
+The file is data, never shell code:
+
+```
+# a comment
+[lf] AppData/Roaming/Some Game/settings.ini
+|first line
+|
+[crlf] AppData/Roaming/Some Game/other.ini
+|key = value
+```
+
+`[lf] path` or `[crlf] path` starts a file and picks its line ending. The path is relative to
+`drive_c/users/steamuser` and may not be absolute or hold `.`, `..`, a backslash, an empty part
+or a control character. Each `|text` line after it is one line of that file (`|` alone is a
+blank line). Blank lines and `#` lines are skipped. Any other line, text before the first file,
+a path named twice or another path's folder (`a.ini` and `a.ini/b.ini`), in any case,
+a control character, a path over 400 characters, more than 1024 characters after a `|` or a
+file over 64 KiB makes the run script ignore the whole seed and log why.
+
+The files are written only at the game launch, never for installers or other helpers. The
+first file listed decides: if it holds data, the player has their own setup and nothing is
+written. Otherwise each file that is missing or empty is written (a first start that failed
+can leave an empty file) and each one that holds data is kept. List the file that says which
+profile is in use first: Steam Cloud can restore a game's profile folder without it (Red
+Alert 3 keeps no `directory.ini` in the cloud), and the seed then adds that file and keeps the
+restored settings. A restored profile under another name is left on disk but not listed until
+the player adds it back in the game. The first file is written last, and only once every other
+file is written or kept: if one can't be written, the first file is left out so the next launch
+tries again. A target that is a link or a folder, or whose folder resolves outside `steamuser`
+(a `Documents` linked out to the Mac's own, in an old prefix), is never written; it is logged
+and the other files still are, and the first file then waits as after a failed write. A
+`steamuser` that is itself a link has to lead inside the prefix, or nothing is seeded. Each
+file is written to a new temporary file (`mktemp`) beside it, then put in place with a hard
+link when the check found the target missing (so a file that appeared meanwhile is never
+replaced) or with `mv` over a file the check found empty; a file that can't be written is
+logged and the game still starts. The run log
+(`bridgeplay-run.log`) shows each decision as `gamefix: seed:`.
 
 ## Graphics backends
 

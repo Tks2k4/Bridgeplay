@@ -83,13 +83,14 @@ struct StatusRow: View {
                         .tracking(-0.1)
                     if let value {
                         Text(value)
-                            .foregroundStyle(.secondary)
+                            .font(BP.sans(12))
+                            .foregroundStyle(BP.fg2)
                             .contentTransition(.opacity)
                     }
                     if let detail {
                         Text(detail)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .font(BP.sans(12))
+                            .foregroundStyle(BP.fg2)
                             .textSelection(.enabled)
                     }
                 }
@@ -100,8 +101,9 @@ struct StatusRow: View {
             }
             if let trailing {
                 Text(trailing)
+                    .font(BP.sans(12))
                     .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(BP.fg2)
                     .multilineTextAlignment(.trailing)
                     .padding(.trailing, action == nil && menu.isEmpty ? 0 : 8)
             }
@@ -249,6 +251,18 @@ struct StatusView: View {
             }
         }
         .confirmationDialog(
+            String(localized: "Move these prefixes to the Trash?"),
+            isPresented: asking(.trashLeftoverPrefixes),
+            titleVisibility: .visible
+        ) {
+            Button("Move to Trash", role: .destructive) {
+                Task { await status.trashLeftoverPrefixes() }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Saves a game keeps in its prefix go with it. You can put them back from the Trash until you empty it.")
+        }
+        .confirmationDialog(
             String(localized: "Stop the leftover Wine processes?"),
             isPresented: asking(.stopLeftovers),
             titleVisibility: .visible
@@ -370,6 +384,9 @@ struct StatusView: View {
                 }
                 updateBlockRow(snapshot.updateBlocked)
                 controllerRow
+                if !status.leftoverPrefixes.isEmpty {
+                    leftoverPrefixesRow
+                }
                 if status.signingIdentityReady == false {
                     StatusRow(
                         title: String(localized: "Trust Bridgeplay on this Mac"),
@@ -433,6 +450,26 @@ struct StatusView: View {
                 detail: migration.keptNotes.joined(separator: "\n")
             )
         }
+    }
+
+    // Games Steam uninstalled whose prefixes are still on disk
+    private var leftoverPrefixesRow: some View {
+        let items = status.leftoverPrefixes
+        let size = SetupChecks.size(items.reduce(0) { $0 + $1.bytes })
+        let value = items.count == 1
+            ? String(localized: "\(items[0].prefix.title) was uninstalled. Its prefix still uses \(size).")
+            : String(localized: "Prefixes of uninstalled games still use \(size): \(ListFormatter.localizedString(byJoining: items.map(\.prefix.title))).")
+        return StatusRow(
+            title: String(localized: "Uninstalled games"),
+            value: value,
+            tone: .info,
+            secondaryAction: StatusAction(label: String(localized: "Keep"), isEnabled: status.isIdle) {
+                status.keepLeftoverPrefixes()
+            },
+            action: StatusAction(label: String(localized: "Move to Trash…"), isEnabled: status.isIdle) {
+                status.askToTrashLeftoverPrefixes()
+            }
+        )
     }
 
     // A reset macOS refused leaves Steam's old approval in place, and macOS then blocks the
@@ -719,6 +756,17 @@ struct StatusView: View {
                 value: String(localized: "Linked from \(source)."),
                 tone: .ok
             )
+        } else if snapshot.gptkWaiting != nil {
+            StatusRow(
+                title: "Game Porting Toolkit",
+                value: String(localized: "Added. It's used once the WineCX Engine is set up."),
+                tone: .neutral,
+                action: StatusAction(
+                    label: String(localized: "Rescan"),
+                    help: String(localized: "Look for the Game Porting Toolkit again."),
+                    isEnabled: status.canInstall
+                ) { Task { await status.rescanGameportingToolkit() } }
+            )
         } else {
             StatusRow(
                 title: "Game Porting Toolkit",
@@ -769,7 +817,7 @@ struct StatusView: View {
         .help(row.install?.bundle.plainPath ?? "")
         .background {
             if isCrossOver { RowWash.crossOver }
-            RowWash(fill: Color.accentColor.opacity(0.2), opacity: highlighted ? 1 : 0)
+            RowWash(fill: BP.accent.opacity(0.2), opacity: highlighted ? 1 : 0)
         }
         .animation(.easeInOut(duration: 0.3), value: highlighted)
         .id(row.id)
@@ -1009,7 +1057,7 @@ private struct RowWash<Fill: ShapeStyle>: View {
     var opacity: Double
 
     var body: some View {
-        RoundedRectangle(cornerRadius: 6)
+        RoundedRectangle(cornerRadius: BP.rowRadius, style: .continuous)
             .fill(fill)
             .opacity(opacity)
             .padding(-6)
